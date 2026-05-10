@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ぷよぷよ風ゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>ぷよぷよ風ゲーム</h1>
+        <div class="game-area">
+            <div class="main-game">
+                <div class="score">
+                    <p>スコア: <span id="score">0</span></p>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="game-canvas" width="180" height="360"></canvas>
+                    <div id="chain-message" class="chain-message"></div>
+                    <div id="score-popup" class="score-popup"></div>
+                    <div id="cell-effects" class="cell-effects"></div>
+                </div>
+                <div class="info">
+                    <p>←→キーで移動 | ↑キーで回転 | ↓キーで高速落下 | Pキーでポーズ</p>
+                </div>
+                <button id="sound-btn" onclick="initAudio()">音を有効にする</button>
+                <button id="pause-btn" onclick="togglePause()">ポーズ</button>
+                <button id="restart-btn" onclick="restartGame()" style="display: none;">リスタート</button>
+            </div>
+            <div class="next-piece">
+                <h3>次のぷよ</h3>
+                <canvas id="next-canvas" width="60" height="60"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js?v=2"></script>
+</body>
+</html>

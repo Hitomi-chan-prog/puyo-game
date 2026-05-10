@@ -1,0 +1,218 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+.game-container {
+    text-align: center;
+}
+
+.game-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.main-game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#game-canvas {
+    border: 2px solid #333;
+    background-color: #fff;
+    display: block;
+}
+
+.canvas-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.chain-message {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    color: #ffeb3b;
+    text-shadow: 0 0 10px rgba(255, 235, 59, 0.8);
+    font-weight: bold;
+    font-size: 24px;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.chain-message.show {
+    animation: chain-appear 1s ease forwards;
+}
+
+@keyframes chain-appear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -55%) scale(1.3);
+    }
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -55%) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -150%) scale(1);
+    }
+}
+
+.score-popup {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #4caf50;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 0 0 8px rgba(76, 175, 80, 0.7);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.score-popup.show {
+    animation: score-pop 0.8s ease forwards;
+}
+
+@keyframes score-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(1);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(1);
+    }
+}
+
+.cell-effects {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.cell-effect {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: cell-blink 0.4s ease-in-out forwards;
+}
+
+@keyframes cell-blink {
+    0% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 0.2; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(0.8); }
+}
+
+.game-area.shake {
+    animation: shake-board 0.3s ease;
+}
+
+@keyframes shake-board {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+}
+
+.next-piece {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+.next-piece h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+#next-canvas {
+    border: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.score {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+#pause-btn {
+    margin-top: 10px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#pause-btn:hover {
+    background-color: #e68900;
+}
+
+#pause-btn:active {
+    background-color: #cc7a00;
+}
+
+#restart-btn {
+    margin-top: 15px;
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#restart-btn:hover {
+    background-color: #45a049;
+}
+
+#restart-btn:active {
+    background-color: #3d8b40;
+}
+
+.info {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+}
